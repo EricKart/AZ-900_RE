@@ -1,0 +1,1158 @@
+[
+  {
+    "id": "AC-001",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Regions",
+    "difficulty": "easy",
+    "type": "single",
+    "question": "In Azure, what does the term 'region' refer to?",
+    "options": [
+      "A single physical server rack",
+      "A geographical area containing one or more datacenters networked together",
+      "A logical container that groups related resources for billing",
+      "A pair of virtual machines behind a load balancer"
+    ],
+    "correct": [1],
+    "explanation": "An Azure region is a geographical area that contains one or more datacenters connected with low-latency networking. A resource group is the logical billing/management container, and a rack is a physical datacenter component."
+  },
+  {
+    "id": "AC-002",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Availability zones",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "You must protect a workload against the failure of a single datacenter while keeping all data within one region. Which Azure feature should you use?",
+    "options": [
+      "Region pairs",
+      "Availability zones",
+      "Management groups",
+      "Resource locks"
+    ],
+    "correct": [1],
+    "explanation": "Availability zones are physically separate datacenters within one region, each with independent power, cooling, and networking, protecting against a single datacenter failure. Region pairs protect against a whole-region failure."
+  },
+  {
+    "id": "AC-003",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Region pairs",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "What is the primary purpose of an Azure region pair?",
+    "options": [
+      "To reduce latency between two subnets in the same VNet",
+      "To provide disaster recovery by pairing a region with another region in the same geography, typically hundreds of miles apart",
+      "To group multiple subscriptions for policy inheritance",
+      "To automatically scale virtual machines up and down"
+    ],
+    "correct": [1],
+    "explanation": "Region pairs link a region with another in the same geography (usually 300+ miles apart) for disaster recovery and prioritized recovery during broad outages. They are not about subnets, scaling, or subscriptions."
+  },
+  {
+    "id": "AC-004",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Geography vs zone",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Availability zones protect against one type of failure and region pairs protect against another. Which pairing is correct?",
+    "options": [
+      "Availability zones protect against region failure; region pairs protect against datacenter failure",
+      "Availability zones protect against datacenter failure; region pairs protect against region failure",
+      "Both protect only against individual VM failure",
+      "Both are used only to reduce cost"
+    ],
+    "correct": [1],
+    "explanation": "Availability zones guard against a single datacenter failing within a region; region pairs guard against an entire region failing. This distinction is a very common exam point."
+  },
+  {
+    "id": "AC-005",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Sovereign regions",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which of the following are isolated, sovereign instances of Azure created for specific compliance or legal requirements?",
+    "options": [
+      "Azure Government and Azure operated by 21Vianet (China)",
+      "Azure Hot and Azure Cool",
+      "Azure East and Azure West",
+      "Azure Free and Azure Paid"
+    ],
+    "correct": [0],
+    "explanation": "Azure Government (US) and Azure operated by 21Vianet (China) are physically isolated sovereign clouds for compliance. The other options are not real region categories (Hot/Cool are storage tiers)."
+  },
+  {
+    "id": "AC-006",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Resource groups",
+    "difficulty": "easy",
+    "type": "single",
+    "question": "What best describes an Azure resource group?",
+    "options": [
+      "A physical datacenter that hosts resources",
+      "A logical container that holds related Azure resources for management and lifecycle",
+      "A billing account for an entire organization",
+      "A network firewall applied to a subnet"
+    ],
+    "correct": [1],
+    "explanation": "A resource group is a logical container for related resources, used to manage them as a unit (including deletion). It is not physical, not the billing account (that is a subscription), and not a firewall."
+  },
+  {
+    "id": "AC-007",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Resource group behavior",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which statement about Azure resource groups is TRUE?",
+    "options": [
+      "A resource group can be nested inside another resource group",
+      "A single resource can belong to multiple resource groups at once",
+      "Deleting a resource group deletes all resources contained within it",
+      "Resources cannot be moved between resource groups"
+    ],
+    "correct": [2],
+    "explanation": "Deleting a resource group deletes everything inside it. Resource groups cannot be nested, a resource belongs to exactly one resource group at a time, and resources can be moved between groups."
+  },
+  {
+    "id": "AC-008",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Subscriptions",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "An organization wants to separate the billing and access boundaries between its Development and Production environments. Which Azure construct is designed for this?",
+    "options": [
+      "Using two separate subscriptions",
+      "Using two availability zones",
+      "Using two resource locks",
+      "Using two network security groups"
+    ],
+    "correct": [0],
+    "explanation": "A subscription is a unit of billing and access management, so separate subscriptions cleanly divide billing and access for Dev vs Prod. Zones, locks, and NSGs do not provide a billing boundary."
+  },
+  {
+    "id": "AC-009",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Management groups",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "A company has 20 Azure subscriptions and wants to apply a single governance policy to all of them at once. What should they use?",
+    "options": [
+      "A resource group spanning all subscriptions",
+      "A management group containing all the subscriptions",
+      "A network security group",
+      "A separate policy pasted into each subscription manually"
+    ],
+    "correct": [1],
+    "explanation": "Management groups sit above subscriptions and let you apply policy and RBAC across many subscriptions at once through inheritance. Resource groups cannot span subscriptions, and NSGs are network controls."
+  },
+  {
+    "id": "AC-010",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Hierarchy order",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "What is the correct top-to-bottom order of the Azure management hierarchy?",
+    "options": [
+      "Subscription > Management group > Resource group > Resource",
+      "Management group > Subscription > Resource group > Resource",
+      "Resource group > Subscription > Management group > Resource",
+      "Management group > Resource group > Subscription > Resource"
+    ],
+    "correct": [1],
+    "explanation": "From broadest to narrowest: Management group > Subscription > Resource group > Resource. Policies and role assignments applied higher up are inherited by everything beneath."
+  },
+  {
+    "id": "AC-011",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Inheritance",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "An Azure Policy is assigned at the management group level. Which resources does it affect?",
+    "options": [
+      "Only resources created after the policy, in that management group only",
+      "All subscriptions, resource groups, and resources beneath that management group, through inheritance",
+      "Only the management group object itself",
+      "Only resources in the same region as the management group"
+    ],
+    "correct": [1],
+    "explanation": "Governance settings applied at a management group are inherited downward by all subscriptions, resource groups, and resources under it. Management groups are not tied to a region."
+  },
+  {
+    "id": "AC-012",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Management group nesting",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which statement correctly contrasts management groups and resource groups?",
+    "options": [
+      "Both can be nested within themselves",
+      "Neither can be nested",
+      "Management groups can be nested; resource groups cannot",
+      "Resource groups can be nested; management groups cannot"
+    ],
+    "correct": [2],
+    "explanation": "Management groups can contain other management groups (nesting, up to six levels). Resource groups cannot be nested. This difference is frequently tested."
+  },
+  {
+    "id": "AC-013",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Resource definition",
+    "difficulty": "easy",
+    "type": "single",
+    "question": "Which of the following is an example of an Azure resource?",
+    "options": [
+      "A subscription",
+      "A management group",
+      "A virtual machine",
+      "A region pair"
+    ],
+    "correct": [2],
+    "explanation": "A resource is a single manageable service instance such as a virtual machine, storage account, or database. Subscriptions, management groups, and region pairs are organizational/geographic constructs, not resources."
+  },
+  {
+    "id": "AC-014",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Choosing a region",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Your users are concentrated in Tokyo and you want the lowest possible latency for them. What is the most important deployment decision?",
+    "options": [
+      "Deploy resources to a region geographically close to the users",
+      "Deploy to the cheapest region regardless of location",
+      "Deploy to as many management groups as possible",
+      "Deploy only to a sovereign region"
+    ],
+    "correct": [0],
+    "explanation": "Latency is largely driven by physical distance, so choosing a region near your users (e.g., Japan East) minimizes it. Cost, management groups, and sovereign regions do not directly reduce user latency."
+  },
+  {
+    "id": "AC-015",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Global services",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which of the following Azure services is global and not tied to a specific region?",
+    "options": [
+      "An Azure virtual machine",
+      "A managed disk",
+      "Microsoft Entra ID",
+      "A resource group"
+    ],
+    "correct": [2],
+    "explanation": "Microsoft Entra ID (identity) is a global service. Virtual machines and managed disks are deployed to a specific region, and a resource group is created in a region for metadata (though it can hold resources from other regions)."
+  },
+  {
+    "id": "AC-016",
+    "group": "architecture-core",
+    "domain": "Architecture & Services",
+    "topic": "Zone-redundant vs zonal",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "A service that automatically replicates itself across multiple availability zones without you pinning it to a specific zone is described as:",
+    "options": [
+      "Zonal",
+      "Zone-redundant",
+      "Regionally paired",
+      "Locally redundant"
+    ],
+    "correct": [1],
+    "explanation": "Zone-redundant services spread automatically across zones. A zonal service is deployed to a single, specific zone that you choose. Region pairing and local redundancy are different concepts."
+  },
+  {
+    "id": "CN-001",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "Virtual Machines",
+    "difficulty": "easy",
+    "type": "single",
+    "question": "Which Azure compute option provides an Infrastructure-as-a-Service virtualized computer where you control the operating system?",
+    "options": [
+      "Azure Functions",
+      "Azure Virtual Machines",
+      "Azure App Service",
+      "Azure Container Instances"
+    ],
+    "correct": [1],
+    "explanation": "Azure Virtual Machines are IaaS, giving you full control of the OS. Functions is serverless, App Service is PaaS web hosting, and Container Instances run containers without OS-level control."
+  },
+  {
+    "id": "CN-002",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "Azure Functions",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "A developer needs to run a small piece of code in response to an HTTP request or a timer, pay only while it executes, and have it scale to zero when idle. Which service fits best?",
+    "options": [
+      "Azure Virtual Machines",
+      "Azure App Service (always-on plan)",
+      "Azure Functions",
+      "Azure Kubernetes Service"
+    ],
+    "correct": [2],
+    "explanation": "Azure Functions is a serverless, event-driven service that runs code on triggers, bills per execution, and can scale to zero. VMs and always-on App Service keep running (and billing) when idle."
+  },
+  {
+    "id": "CN-003",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "App Service",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which service is a fully managed platform specifically designed to host web applications, REST APIs, and mobile back ends without managing the underlying servers?",
+    "options": [
+      "Azure App Service",
+      "Azure Virtual Machines",
+      "Azure Blob Storage",
+      "Azure Virtual Network"
+    ],
+    "correct": [0],
+    "explanation": "Azure App Service is a PaaS offering for hosting web apps, APIs, and mobile backends with the platform managed for you. Blob Storage and Virtual Network are storage/networking services, and VMs require you to manage the OS."
+  },
+  {
+    "id": "CN-004",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "AKS",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "An organization wants to deploy and orchestrate hundreds of containers using Kubernetes, with Azure managing the control plane. Which service should they choose?",
+    "options": [
+      "Azure Container Instances",
+      "Azure Kubernetes Service (AKS)",
+      "Azure Functions",
+      "Azure Virtual Desktop"
+    ],
+    "correct": [1],
+    "explanation": "AKS is Azure's managed Kubernetes service for orchestrating containers at scale. Container Instances runs individual containers without full orchestration, and the others are unrelated compute options."
+  },
+  {
+    "id": "CN-005",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "Container Instances",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which service lets you run a single container quickly in a serverless way, without setting up any orchestration?",
+    "options": [
+      "Azure Kubernetes Service",
+      "Azure Container Instances (ACI)",
+      "Azure App Service",
+      "Azure Virtual Machine Scale Sets"
+    ],
+    "correct": [1],
+    "explanation": "Azure Container Instances runs individual containers fast and serverless with no orchestration to manage. AKS is for full orchestration, and Scale Sets manage groups of VMs."
+  },
+  {
+    "id": "CN-006",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "VM Scale Sets",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which service automatically increases or decreases the number of identical, load-balanced virtual machines based on demand?",
+    "options": [
+      "Availability sets",
+      "Virtual Machine Scale Sets",
+      "Azure Functions",
+      "Azure Bastion"
+    ],
+    "correct": [1],
+    "explanation": "Virtual Machine Scale Sets let you deploy and autoscale a group of identical, load-balanced VMs. Availability sets improve resiliency but do not autoscale, and Bastion provides secure RDP/SSH access."
+  },
+  {
+    "id": "CN-007",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "Azure Virtual Desktop",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "A company wants employees to access a full Windows desktop and applications from any device over the internet, hosted in Azure. Which service provides this?",
+    "options": [
+      "Azure Virtual Desktop",
+      "Azure App Service",
+      "Azure Functions",
+      "Azure Container Apps"
+    ],
+    "correct": [0],
+    "explanation": "Azure Virtual Desktop provides desktop and application virtualization in the cloud, delivering Windows desktops to any device. The others host apps or code, not full remote desktops."
+  },
+  {
+    "id": "CN-008",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "Scaling terminology",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "In Azure compute, 'scaling out' refers to which action?",
+    "options": [
+      "Increasing the CPU and memory of an existing VM",
+      "Adding more VM instances to share the load",
+      "Moving a VM to a different region",
+      "Reducing the size of a managed disk"
+    ],
+    "correct": [1],
+    "explanation": "Scaling out (horizontal scaling) adds more instances. Increasing the size of an existing VM is scaling up (vertical scaling). Region moves and disk resizing are unrelated to the scale-out concept."
+  },
+  {
+    "id": "CN-009",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "Containers vs VMs",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Compared with virtual machines, containers are generally:",
+    "options": [
+      "Heavier, because each container includes a full guest operating system",
+      "Lightweight and fast to start, because they share the host operating system kernel",
+      "Only able to run on physical hardware, never in the cloud",
+      "Incapable of being orchestrated at scale"
+    ],
+    "correct": [1],
+    "explanation": "Containers share the host OS kernel, making them lightweight and quick to start compared to VMs, which each run a full guest OS. Containers run well in the cloud and can be orchestrated (for example with AKS)."
+  },
+  {
+    "id": "CN-010",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "Virtual Network",
+    "difficulty": "easy",
+    "type": "single",
+    "question": "Which Azure service is the fundamental building block for your private network, enabling resources like VMs to communicate securely with each other, the internet, and on-premises networks?",
+    "options": [
+      "Azure Virtual Network (VNet)",
+      "Azure DNS",
+      "Azure Monitor",
+      "Azure Policy"
+    ],
+    "correct": [0],
+    "explanation": "A Virtual Network (VNet) is the core building block of private networking in Azure. Azure DNS provides name resolution, Monitor is for telemetry, and Policy is for governance."
+  },
+  {
+    "id": "CN-011",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "ExpressRoute",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "An enterprise needs a private, dedicated connection from its datacenter to Azure that does NOT traverse the public internet. Which service should it use?",
+    "options": [
+      "VPN Gateway",
+      "Azure ExpressRoute",
+      "Azure DNS",
+      "Azure Front Door"
+    ],
+    "correct": [1],
+    "explanation": "ExpressRoute provides a private, dedicated connection to Azure that bypasses the public internet, offering higher reliability and consistent latency. A VPN Gateway also connects on-prem to Azure but goes over the public internet."
+  },
+  {
+    "id": "CN-012",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "VPN Gateway",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which service creates an encrypted tunnel between an on-premises network and Azure over the public internet?",
+    "options": [
+      "Azure ExpressRoute",
+      "VPN Gateway",
+      "Azure Bastion",
+      "Network security group"
+    ],
+    "correct": [1],
+    "explanation": "A VPN Gateway establishes an encrypted (IPsec) tunnel across the public internet between on-premises and Azure. ExpressRoute is private and does not use the internet; Bastion and NSGs serve other purposes."
+  },
+  {
+    "id": "CN-013",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "ExpressRoute vs VPN",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which statement correctly distinguishes ExpressRoute from a VPN Gateway connection?",
+    "options": [
+      "ExpressRoute uses the public internet; VPN Gateway uses a private circuit",
+      "ExpressRoute uses a private dedicated circuit; VPN Gateway uses an encrypted tunnel over the public internet",
+      "Both send traffic over the public internet with no encryption",
+      "Both require a physical appliance shipped from Microsoft"
+    ],
+    "correct": [1],
+    "explanation": "ExpressRoute is a private, dedicated circuit that bypasses the internet, while a VPN Gateway sends encrypted traffic over the public internet. Neither requires a shipped appliance (that is Azure Data Box)."
+  },
+  {
+    "id": "CN-014",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "Azure DNS",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which Azure service hosts DNS domains and provides name resolution using Microsoft's infrastructure?",
+    "options": [
+      "Azure DNS",
+      "Azure ExpressRoute",
+      "Azure Load Balancer",
+      "Azure Firewall"
+    ],
+    "correct": [0],
+    "explanation": "Azure DNS hosts your DNS domains and resolves names using Azure's global infrastructure. ExpressRoute is connectivity, Load Balancer distributes traffic, and Firewall filters it."
+  },
+  {
+    "id": "CN-015",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "Network security group",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which Azure networking feature is used to allow or deny inbound and outbound traffic to resources based on rules such as source, destination, port, and protocol?",
+    "options": [
+      "Network security group (NSG)",
+      "Azure DNS",
+      "VNet peering",
+      "Availability set"
+    ],
+    "correct": [0],
+    "explanation": "A network security group contains allow/deny rules that filter traffic to subnets or network interfaces. VNet peering connects networks, DNS resolves names, and availability sets improve VM resiliency."
+  },
+  {
+    "id": "CN-016",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "VNet peering",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "You need two Azure virtual networks to communicate privately with each other using the Microsoft backbone. What should you configure?",
+    "options": [
+      "VNet peering",
+      "A resource lock",
+      "An availability zone",
+      "A storage account"
+    ],
+    "correct": [0],
+    "explanation": "VNet peering connects two virtual networks so they can communicate privately over Microsoft's backbone network. The other options are unrelated to inter-VNet connectivity."
+  },
+  {
+    "id": "CN-017",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "Availability sets",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which capability groups virtual machines across fault domains and update domains within a datacenter to protect them from hardware failures and planned maintenance?",
+    "options": [
+      "Availability set",
+      "Region pair",
+      "Resource group",
+      "Content delivery network"
+    ],
+    "correct": [0],
+    "explanation": "An availability set distributes VMs across fault domains (hardware failure boundaries) and update domains (maintenance reboot groups) to keep some VMs running during failures or updates. It operates within a datacenter, unlike region pairs."
+  },
+  {
+    "id": "CN-018",
+    "group": "compute-networking",
+    "domain": "Architecture & Services",
+    "topic": "Choosing compute",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "A team wants to run microservices in containers with automatic scaling but does NOT want to manage a Kubernetes cluster. Which service is the best fit?",
+    "options": [
+      "Azure Kubernetes Service",
+      "Azure Container Apps",
+      "Azure Virtual Machines",
+      "Azure Blob Storage"
+    ],
+    "correct": [1],
+    "explanation": "Azure Container Apps runs containerized microservices serverlessly with built-in scaling and without requiring you to manage Kubernetes. AKS would require managing the cluster, and the others are not container microservice platforms."
+  },
+  {
+    "id": "ST-001",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Storage account",
+    "difficulty": "easy",
+    "type": "single",
+    "question": "Before you can store blobs, files, queues, or tables in Azure, what must you create first?",
+    "options": [
+      "A storage account",
+      "A management group",
+      "A network security group",
+      "A virtual machine"
+    ],
+    "correct": [0],
+    "explanation": "A storage account is the top-level container that provides a unique namespace for all your Azure Storage data services (blobs, files, queues, tables, disks). The others are unrelated to storing this data."
+  },
+  {
+    "id": "ST-002",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Blob storage",
+    "difficulty": "easy",
+    "type": "single",
+    "question": "Which Azure Storage service is designed to store large amounts of unstructured object data such as images, videos, and backups?",
+    "options": [
+      "Azure Files",
+      "Azure Blob Storage",
+      "Azure Table Storage",
+      "Azure Queue Storage"
+    ],
+    "correct": [1],
+    "explanation": "Blob Storage holds unstructured object data like media and backups. Files provides file shares, Table stores NoSQL key-value data, and Queue stores messages."
+  },
+  {
+    "id": "ST-003",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Azure Files",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which service provides fully managed file shares that can be mounted by cloud or on-premises machines using SMB or NFS protocols?",
+    "options": [
+      "Azure Blob Storage",
+      "Azure Files",
+      "Azure Queue Storage",
+      "Azure Disk Storage"
+    ],
+    "correct": [1],
+    "explanation": "Azure Files offers managed SMB/NFS file shares that can be mounted like a network drive. Blob is object storage, Queue holds messages, and Disk provides VM-attached disks."
+  },
+  {
+    "id": "ST-004",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Queue storage",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "An application needs to decouple its components by passing messages asynchronously between them. Which storage service is designed for this?",
+    "options": [
+      "Azure Table Storage",
+      "Azure Queue Storage",
+      "Azure Blob Storage",
+      "Azure Disk Storage"
+    ],
+    "correct": [1],
+    "explanation": "Azure Queue Storage stores messages for asynchronous communication between application components, helping decouple them. Table is for NoSQL data, Blob for objects, and Disk for VM disks."
+  },
+  {
+    "id": "ST-005",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Table storage",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which Azure Storage service stores large amounts of structured, non-relational (NoSQL) key-value data?",
+    "options": [
+      "Azure Table Storage",
+      "Azure Files",
+      "Azure Blob Storage",
+      "Azure Queue Storage"
+    ],
+    "correct": [0],
+    "explanation": "Azure Table Storage is a NoSQL key-value store for structured, non-relational data. Files provides shares, Blob stores objects, and Queue stores messages."
+  },
+  {
+    "id": "ST-006",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Access tiers",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Data must be retained for legal reasons for several years and is almost never accessed; retrieval can take hours. Which blob access tier is the most cost-effective?",
+    "options": [
+      "Hot",
+      "Cool",
+      "Archive",
+      "Premium"
+    ],
+    "correct": [2],
+    "explanation": "The Archive tier has the lowest storage cost for rarely accessed data (180+ days) but requires rehydration that can take hours before the data is readable. Hot and Cool are for more frequent access."
+  },
+  {
+    "id": "ST-007",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Access tiers",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which blob access tier is optimized for data that is accessed frequently, offering the lowest access cost but the highest storage cost?",
+    "options": [
+      "Archive",
+      "Cool",
+      "Hot",
+      "Cold"
+    ],
+    "correct": [2],
+    "explanation": "The Hot tier is designed for frequently accessed data: lowest access cost but highest storage cost. Cool, Cold, and Archive progressively lower storage cost while raising access cost and latency."
+  },
+  {
+    "id": "ST-008",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Redundancy - LRS",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which storage redundancy option keeps three copies of your data within a single datacenter in the primary region and is the lowest-cost choice?",
+    "options": [
+      "Zone-redundant storage (ZRS)",
+      "Locally-redundant storage (LRS)",
+      "Geo-redundant storage (GRS)",
+      "Geo-zone-redundant storage (GZRS)"
+    ],
+    "correct": [1],
+    "explanation": "LRS stores three copies within one datacenter, making it the cheapest but least resilient option. ZRS spreads across zones, and GRS/GZRS add a second region for greater durability."
+  },
+  {
+    "id": "ST-009",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Redundancy - ZRS",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "You need your storage to survive the loss of an entire datacenter but you must keep all copies within a single region. Which redundancy option meets this?",
+    "options": [
+      "Locally-redundant storage (LRS)",
+      "Zone-redundant storage (ZRS)",
+      "Geo-redundant storage (GRS)",
+      "Read-access geo-redundant storage (RA-GRS)"
+    ],
+    "correct": [1],
+    "explanation": "ZRS replicates data across availability zones within one region, surviving a datacenter/zone failure while staying in-region. LRS is single-datacenter, and GRS/RA-GRS copy to a second region."
+  },
+  {
+    "id": "ST-010",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Redundancy - GRS",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which redundancy option protects your data against a complete regional outage by copying it to a second, paired region?",
+    "options": [
+      "Locally-redundant storage (LRS)",
+      "Zone-redundant storage (ZRS)",
+      "Geo-redundant storage (GRS)",
+      "Premium storage"
+    ],
+    "correct": [2],
+    "explanation": "GRS copies data to a paired secondary region (six total copies), protecting against a full regional outage. LRS and ZRS keep all copies within the primary region."
+  },
+  {
+    "id": "ST-011",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Redundancy - RA prefix",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "What does the 'RA' in RA-GRS (read-access geo-redundant storage) provide compared with standard GRS?",
+    "options": [
+      "A third copy in the primary region",
+      "Read access to the data in the secondary region at any time",
+      "Automatic archiving of old blobs",
+      "A dedicated private network connection"
+    ],
+    "correct": [1],
+    "explanation": "RA (read-access) means you can read from the secondary region at any time, not only during a failover. Standard GRS keeps the secondary copy for recovery but does not allow read access to it under normal conditions."
+  },
+  {
+    "id": "ST-012",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Redundancy - GZRS",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which redundancy option combines protection against both a single-zone failure AND a full regional outage?",
+    "options": [
+      "Locally-redundant storage (LRS)",
+      "Zone-redundant storage (ZRS)",
+      "Geo-redundant storage (GRS)",
+      "Geo-zone-redundant storage (GZRS)"
+    ],
+    "correct": [3],
+    "explanation": "GZRS uses zone-redundant storage in the primary region plus a copy in a paired region, protecting against both zone and regional failures. GRS protects against regional but not intra-region zone loss, and ZRS protects only within one region."
+  },
+  {
+    "id": "ST-013",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Data Box",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "A company must move 500 TB of data to Azure but its internet connection would take months to upload that much. What is the most appropriate option?",
+    "options": [
+      "AzCopy over the existing internet connection",
+      "Azure Data Box (a physical appliance shipped to and from Microsoft)",
+      "Azure File Sync",
+      "A VPN Gateway"
+    ],
+    "correct": [1],
+    "explanation": "Azure Data Box is a physical appliance you load with data and ship to Microsoft, ideal for very large (TB-PB) offline transfers when network upload is impractical. AzCopy and VPN still depend on the slow internet link."
+  },
+  {
+    "id": "ST-014",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Azure Migrate",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which Azure service provides a central hub to discover, assess, and migrate on-premises servers, databases, and applications to Azure?",
+    "options": [
+      "Azure Migrate",
+      "Azure Monitor",
+      "Azure Advisor",
+      "Azure Data Box"
+    ],
+    "correct": [0],
+    "explanation": "Azure Migrate is the central hub for discovering, assessing, and migrating on-premises workloads to Azure. Monitor and Advisor are for telemetry and recommendations, while Data Box is specifically for bulk offline data transfer."
+  },
+  {
+    "id": "ST-015",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "AzCopy",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which command-line utility is designed to copy blobs and files to or from Azure Storage accounts?",
+    "options": [
+      "AzCopy",
+      "Azure Data Box",
+      "Azure File Sync",
+      "Azure Bastion"
+    ],
+    "correct": [0],
+    "explanation": "AzCopy is a command-line tool for copying data to and from Azure Storage. Data Box is a physical appliance, File Sync synchronizes on-prem file servers with Azure Files, and Bastion provides secure VM access."
+  },
+  {
+    "id": "ST-016",
+    "group": "storage",
+    "domain": "Architecture & Services",
+    "topic": "Disk storage",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which Azure Storage service provides block-level storage volumes (managed disks) that are attached to virtual machines like physical hard drives?",
+    "options": [
+      "Azure Blob Storage",
+      "Azure Queue Storage",
+      "Azure Disk Storage",
+      "Azure Table Storage"
+    ],
+    "correct": [2],
+    "explanation": "Azure Disk Storage provides managed disks that act as hard drives for VMs (OS and data disks). Blob is object storage, Queue is messaging, and Table is NoSQL key-value storage."
+  },
+  {
+    "id": "IS-001",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "Microsoft Entra ID",
+    "difficulty": "easy",
+    "type": "single",
+    "question": "Which Azure service is the cloud-based identity and access management service, formerly known as Azure Active Directory?",
+    "options": [
+      "Microsoft Entra ID",
+      "Microsoft Defender for Cloud",
+      "Azure Policy",
+      "Azure Monitor"
+    ],
+    "correct": [0],
+    "explanation": "Microsoft Entra ID (formerly Azure Active Directory) is Azure's cloud identity and access management service. Defender for Cloud is security posture, Policy is governance, and Monitor is telemetry."
+  },
+  {
+    "id": "IS-002",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "Authentication vs authorization",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "In identity terms, the process of verifying WHO a user is (for example by validating a password) is called:",
+    "options": [
+      "Authorization",
+      "Authentication",
+      "Accounting",
+      "Federation"
+    ],
+    "correct": [1],
+    "explanation": "Authentication verifies identity (who you are). Authorization determines what an authenticated user is allowed to do. They are distinct steps, with authentication happening first."
+  },
+  {
+    "id": "IS-003",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "Authentication vs authorization",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "A user has already proven their identity. The system now decides which resources they may access and what actions they may perform. This step is called:",
+    "options": [
+      "Authentication",
+      "Authorization",
+      "Encryption",
+      "Multi-factor authentication"
+    ],
+    "correct": [1],
+    "explanation": "Authorization determines what an authenticated user can do and access. Authentication (proving identity) happens first; encryption and MFA are separate security mechanisms."
+  },
+  {
+    "id": "IS-004",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "MFA",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Requiring a user to enter a password AND approve a prompt on their phone before signing in is an example of:",
+    "options": [
+      "Single sign-on (SSO)",
+      "Multi-factor authentication (MFA)",
+      "Role-based access control (RBAC)",
+      "Conditional Access only"
+    ],
+    "correct": [1],
+    "explanation": "MFA requires two or more different verification factors (something you know, have, or are), such as a password plus a phone approval. SSO reduces sign-ins; RBAC governs permissions."
+  },
+  {
+    "id": "IS-005",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "MFA factors",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which set correctly lists the three categories of authentication factors used by multi-factor authentication?",
+    "options": [
+      "Something you know, something you have, something you are",
+      "Something you buy, something you rent, something you lease",
+      "A username, a password, and an email address",
+      "Read access, write access, and delete access"
+    ],
+    "correct": [0],
+    "explanation": "The three factor categories are knowledge (something you know, like a password), possession (something you have, like a phone), and inherence (something you are, like a fingerprint). A username/password pair is only one factor category (knowledge)."
+  },
+  {
+    "id": "IS-006",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "SSO",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which capability allows a user to authenticate once and then access many different applications without being prompted to sign in again for each one?",
+    "options": [
+      "Multi-factor authentication",
+      "Single sign-on (SSO)",
+      "Resource locking",
+      "Defense in depth"
+    ],
+    "correct": [1],
+    "explanation": "Single sign-on lets a user sign in once and reach multiple applications without re-entering credentials, improving both usability and security. MFA adds verification factors rather than reducing sign-in prompts."
+  },
+  {
+    "id": "IS-007",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "Conditional Access",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which Microsoft Entra feature can automatically require MFA or block a sign-in based on signals such as the user's location, device state, or detected risk?",
+    "options": [
+      "Conditional Access",
+      "Azure Policy",
+      "Resource locks",
+      "Availability zones"
+    ],
+    "correct": [0],
+    "explanation": "Conditional Access evaluates signals (user, location, device, risk, application) and enforces controls like requiring MFA or blocking access. Azure Policy governs resource configuration, not sign-in decisions."
+  },
+  {
+    "id": "IS-008",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "RBAC",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which Azure feature grants users only the permissions they need by assigning roles at a specific scope such as a subscription or resource group?",
+    "options": [
+      "Role-based access control (RBAC)",
+      "Multi-factor authentication",
+      "Network security groups",
+      "Azure Blueprints"
+    ],
+    "correct": [0],
+    "explanation": "RBAC assigns roles (sets of permissions) to users, groups, or apps at a scope, enforcing least privilege. MFA verifies identity, NSGs filter network traffic, and Blueprints package governed environments."
+  },
+  {
+    "id": "IS-009",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "RBAC roles",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which built-in RBAC role allows full management of resources but does NOT allow granting access to others?",
+    "options": [
+      "Reader",
+      "Contributor",
+      "Owner",
+      "User Access Administrator"
+    ],
+    "correct": [1],
+    "explanation": "The Contributor role can fully manage resources but cannot assign roles (grant access). Owner can do both, Reader can only view, and User Access Administrator manages access but not the resources themselves."
+  },
+  {
+    "id": "IS-010",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "Zero Trust",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which security model is summarized by the principle 'never trust, always verify' and assumes breach by default?",
+    "options": [
+      "Perimeter security",
+      "Zero Trust",
+      "Defense in depth",
+      "Shared responsibility"
+    ],
+    "correct": [1],
+    "explanation": "Zero Trust treats every request as though it originates from an untrusted network, verifying explicitly and assuming breach. Defense in depth is about layered controls, and the shared responsibility model divides duties between customer and provider."
+  },
+  {
+    "id": "IS-011",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "Zero Trust principles",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which of the following is one of the three guiding principles of the Zero Trust model?",
+    "options": [
+      "Trust all traffic inside the corporate network",
+      "Use least-privilege access",
+      "Disable multi-factor authentication for convenience",
+      "Allow unlimited access after the first sign-in"
+    ],
+    "correct": [1],
+    "explanation": "Zero Trust principles are: verify explicitly, use least-privilege access, and assume breach. Trusting internal traffic or granting unlimited access directly contradicts Zero Trust."
+  },
+  {
+    "id": "IS-012",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "Defense in depth",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "A security strategy uses multiple independent layers (physical, identity, network, application, data) so that if one layer is breached, others still protect the asset. What is this approach called?",
+    "options": [
+      "Zero Trust",
+      "Defense in depth",
+      "Single sign-on",
+      "Consumption model"
+    ],
+    "correct": [1],
+    "explanation": "Defense in depth applies layered security controls so no single point of failure exposes the asset. Zero Trust is a related philosophy but is specifically about verifying every request rather than layering."
+  },
+  {
+    "id": "IS-013",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "Defense in depth center",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "In the defense-in-depth layered model, which layer sits at the center as the ultimate asset to protect?",
+    "options": [
+      "The perimeter layer",
+      "The physical layer",
+      "The data layer",
+      "The network layer"
+    ],
+    "correct": [2],
+    "explanation": "Data is the innermost layer and the ultimate target attackers seek, so it sits at the center of the defense-in-depth model with all other layers protecting it. Physical is the outermost layer."
+  },
+  {
+    "id": "IS-014",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "Defender for Cloud",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which service assesses your security posture with a Secure Score and provides threat protection across Azure, on-premises, and other cloud providers?",
+    "options": [
+      "Microsoft Defender for Cloud",
+      "Microsoft Entra ID",
+      "Azure Advisor",
+      "Azure Blueprints"
+    ],
+    "correct": [0],
+    "explanation": "Microsoft Defender for Cloud provides cloud security posture management (Secure Score) and workload protection across Azure, on-prem, and multicloud. Entra ID is identity, Advisor gives recommendations, and Blueprints package governed environments."
+  },
+  {
+    "id": "IS-015",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "External identities",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Your company wants external partner users to sign in with their own credentials and collaborate on shared resources. Which Microsoft Entra capability supports this?",
+    "options": [
+      "Entra External ID / B2B collaboration",
+      "Resource locks",
+      "Availability zones",
+      "Azure Data Box"
+    ],
+    "correct": [0],
+    "explanation": "Microsoft Entra External ID (B2B collaboration) lets external guest users access resources using their own identities. The other options are unrelated to external identity collaboration."
+  },
+  {
+    "id": "IS-016",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "Hybrid identity",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "An organization wants users to have a single identity that works both with on-premises Active Directory and Microsoft Entra ID. Which approach enables this?",
+    "options": [
+      "Hybrid identity by synchronizing on-premises AD with Entra ID (for example, using Entra Connect)",
+      "Creating completely separate accounts in each system with different passwords",
+      "Using a network security group",
+      "Enabling geo-redundant storage"
+    ],
+    "correct": [0],
+    "explanation": "Hybrid identity synchronizes on-premises Active Directory with Microsoft Entra ID (via Entra Connect) so users have one identity across both. Separate accounts, NSGs, and storage redundancy do not provide unified identity."
+  },
+  {
+    "id": "IS-017",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "Entra ID vs AD DS",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which statement about Microsoft Entra ID versus on-premises Active Directory Domain Services (AD DS) is correct?",
+    "options": [
+      "They are identical products with different names",
+      "Entra ID is a cloud-based identity service, while AD DS is the traditional on-premises directory service",
+      "AD DS is cloud-based and Entra ID is on-premises",
+      "Neither can manage user identities"
+    ],
+    "correct": [1],
+    "explanation": "Microsoft Entra ID is a cloud-based, internet-scale identity service, whereas AD DS is the traditional on-premises directory. They are related but not the same product, and both manage identities in their respective environments."
+  },
+  {
+    "id": "IS-018",
+    "group": "identity-security",
+    "domain": "Architecture & Services",
+    "topic": "Passwordless",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which of the following is an example of passwordless authentication supported by Microsoft Entra ID?",
+    "options": [
+      "Typing a username and password",
+      "Signing in with Windows Hello, a FIDO2 security key, or the Microsoft Authenticator app",
+      "Emailing the password to yourself",
+      "Writing the password on a sticky note"
+    ],
+    "correct": [1],
+    "explanation": "Passwordless methods include Windows Hello, FIDO2 keys, and the Microsoft Authenticator app, which replace passwords with more secure factors. Typing a password is, by definition, not passwordless."
+  }
+]

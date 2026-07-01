@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+*.swp
+.idea/
+
+# Keep generated artifacts (pdfs/, ppts/, diagrams/) committed on purpose.
+# Temp only:
+*.tmp
+~$*

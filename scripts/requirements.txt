@@ -1,0 +1,5 @@
+# Python dependencies for regenerating AZ-900 artifacts (Python 3.9+)
+reportlab>=4.0      # PDFs
+python-pptx>=0.6.21 # PowerPoint decks
+matplotlib>=3.6     # diagrams / flowcharts
+Pillow>=9.0         # image handling (used by reportlab & matplotlib)

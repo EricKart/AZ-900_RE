@@ -1,0 +1,546 @@
+[
+  {
+    "id": "CG-001",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Cost factors - egress",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which type of network traffic is typically charged in Azure?",
+    "options": [
+      "Inbound data (ingress) into an Azure region",
+      "Outbound data (egress) leaving an Azure region",
+      "Traffic between two VMs on the same subnet",
+      "All traffic is always free"
+    ],
+    "correct": [1],
+    "explanation": "Data egress (outbound, leaving a region) is generally billed, while ingress (inbound) is usually free. This is a common cost consideration when designing solutions."
+  },
+  {
+    "id": "CG-002",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Cost factors - region",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Why can the same virtual machine size cost different amounts depending on where it is deployed?",
+    "options": [
+      "Prices vary by region due to differing local costs such as power, labor, and taxes",
+      "Azure charges more on weekends",
+      "Prices depend only on the resource group name",
+      "Prices are identical in every region worldwide"
+    ],
+    "correct": [0],
+    "explanation": "Pricing varies by region because operating costs (power, labor, taxes, real estate) differ geographically. Region is therefore an important factor in cost optimization."
+  },
+  {
+    "id": "CG-003",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Pricing Calculator",
+    "difficulty": "easy",
+    "type": "single",
+    "question": "Which free tool lets you estimate the monthly cost of Azure services BEFORE you deploy them?",
+    "options": [
+      "Total Cost of Ownership (TCO) Calculator",
+      "Azure Pricing Calculator",
+      "Microsoft Cost Management",
+      "Azure Advisor"
+    ],
+    "correct": [1],
+    "explanation": "The Azure Pricing Calculator estimates the cost of a planned deployment before you build it. The TCO Calculator compares on-prem vs Azure, and Cost Management analyzes spend after deployment."
+  },
+  {
+    "id": "CG-004",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "TCO Calculator",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which tool is designed to compare the cost of running workloads in your on-premises datacenter versus running them in Azure?",
+    "options": [
+      "Azure Pricing Calculator",
+      "Total Cost of Ownership (TCO) Calculator",
+      "Microsoft Cost Management",
+      "Azure Monitor"
+    ],
+    "correct": [1],
+    "explanation": "The TCO Calculator estimates the savings of moving from on-premises to Azure by comparing both. The Pricing Calculator estimates Azure-only costs, and Cost Management tracks actual spend."
+  },
+  {
+    "id": "CG-005",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Cost Management",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "After deploying resources, which service lets you analyze current spending and set budgets that trigger alerts when costs approach a threshold?",
+    "options": [
+      "Azure Pricing Calculator",
+      "Microsoft Cost Management",
+      "Total Cost of Ownership Calculator",
+      "Azure Blueprints"
+    ],
+    "correct": [1],
+    "explanation": "Microsoft Cost Management analyzes and controls actual spend and supports budgets with alerts. The calculators only estimate costs beforehand and do not monitor live spending."
+  },
+  {
+    "id": "CG-006",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Reservations",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which cost-saving option offers a significant discount in exchange for committing to use certain resources for a one- or three-year term?",
+    "options": [
+      "Pay-as-you-go pricing",
+      "Azure Reservations",
+      "Spot pricing for interruptible workloads",
+      "Data egress charges"
+    ],
+    "correct": [1],
+    "explanation": "Azure Reservations give discounts for committing to a 1- or 3-year term. Spot pricing also discounts but is for interruptible workloads that can be evicted, and pay-as-you-go has no commitment or discount."
+  },
+  {
+    "id": "CG-007",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Spot VMs",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "A batch-processing job can tolerate being interrupted and restarted. Which purchasing option offers the deepest discount for such workloads?",
+    "options": [
+      "Reserved instances",
+      "Azure Spot Virtual Machines",
+      "Standard pay-as-you-go",
+      "Azure Hybrid Benefit"
+    ],
+    "correct": [1],
+    "explanation": "Azure Spot VMs use spare capacity at deep discounts but can be evicted when Azure needs the capacity, making them ideal for interruptible workloads. Reservations suit steady workloads and Hybrid Benefit reuses licenses."
+  },
+  {
+    "id": "CG-008",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Tags for cost",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "How can an organization categorize resources so that costs can be reported by department or project?",
+    "options": [
+      "Apply resource tags (name/value pairs) to the resources",
+      "Place all resources in the same availability zone",
+      "Enable geo-redundant storage",
+      "Use a single management group"
+    ],
+    "correct": [0],
+    "explanation": "Resource tags are name/value metadata (for example, Department=Finance) that enable cost tracking and reporting by category. Zones, storage redundancy, and management groups do not categorize spend."
+  },
+  {
+    "id": "CG-009",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Azure Policy",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which service lets you create and enforce rules so that only compliant resources can be created, for example allowing deployments only in approved regions?",
+    "options": [
+      "Azure Policy",
+      "Resource locks",
+      "Azure Monitor",
+      "Microsoft Entra ID"
+    ],
+    "correct": [0],
+    "explanation": "Azure Policy defines and enforces rules that audit or deny non-compliant resource configurations, such as restricting allowed regions. Resource locks prevent deletion/changes, and Monitor collects telemetry."
+  },
+  {
+    "id": "CG-010",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Resource locks",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "You want to make sure a critical production resource cannot be accidentally deleted, while still allowing it to be read and modified. Which lock type should you apply?",
+    "options": [
+      "ReadOnly lock",
+      "CanNotDelete lock",
+      "No lock is capable of this",
+      "A network security group"
+    ],
+    "correct": [1],
+    "explanation": "A CanNotDelete lock allows reading and modifying but prevents deletion. A ReadOnly lock would also block modifications, which is more restrictive than required here."
+  },
+  {
+    "id": "CG-011",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Resource lock types",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "What is the effect of applying a ReadOnly resource lock?",
+    "options": [
+      "Resources can be deleted but not modified",
+      "Authorized users can view the resource but cannot modify or delete it",
+      "Resources can be modified but not read",
+      "The lock only affects billing, not operations"
+    ],
+    "correct": [1],
+    "explanation": "A ReadOnly lock permits viewing but blocks both modification and deletion. CanNotDelete is the less restrictive option that blocks deletion only."
+  },
+  {
+    "id": "CG-012",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Service Trust Portal",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Where can you obtain Microsoft's independent audit reports and compliance certifications (such as ISO and SOC) for Azure?",
+    "options": [
+      "The Service Trust Portal",
+      "Azure Advisor",
+      "The Azure Pricing Calculator",
+      "A network security group"
+    ],
+    "correct": [0],
+    "explanation": "The Service Trust Portal is Microsoft's hub for compliance reports, audit documents, and certifications. Advisor gives recommendations, and the Pricing Calculator estimates costs."
+  },
+  {
+    "id": "CG-013",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Microsoft Purview",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which service provides unified data governance, letting you discover, classify, and manage data across on-premises, multicloud, and SaaS sources?",
+    "options": [
+      "Microsoft Purview",
+      "Azure Policy",
+      "Azure Monitor",
+      "Azure Bastion"
+    ],
+    "correct": [0],
+    "explanation": "Microsoft Purview delivers unified data governance and classification across diverse data estates. Azure Policy governs resource configuration, not data classification, and Monitor handles telemetry."
+  },
+  {
+    "id": "CG-014",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Governance trio",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which pairing of governance tool to its purpose is correct?",
+    "options": [
+      "Azure Policy prevents deletion of a specific resource",
+      "A resource lock enforces which resource types are allowed to be created",
+      "Azure Policy enforces configuration/compliance rules; a resource lock prevents deletion or modification",
+      "RBAC estimates the cost of resources"
+    ],
+    "correct": [2],
+    "explanation": "Azure Policy governs how resources are configured and which are compliant, while resource locks protect specific resources from deletion/modification. RBAC controls who can act, and none of these estimate cost."
+  },
+  {
+    "id": "CG-015",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Azure Blueprints",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which service lets you package artifacts such as role assignments, policies, and ARM templates into a repeatable, governed environment definition?",
+    "options": [
+      "Azure Blueprints",
+      "Azure Advisor",
+      "Azure DNS",
+      "Azure Queue Storage"
+    ],
+    "correct": [0],
+    "explanation": "Azure Blueprints bundle policies, RBAC assignments, resource groups, and templates into a repeatable environment for compliant deployments. The other services are unrelated to environment packaging."
+  },
+  {
+    "id": "CG-016",
+    "group": "cost-governance",
+    "domain": "Management & Governance",
+    "topic": "Hybrid Benefit",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which cost-saving program lets you reuse existing on-premises Windows Server or SQL Server licenses to reduce the cost of running those workloads in Azure?",
+    "options": [
+      "Azure Spot Virtual Machines",
+      "Azure Hybrid Benefit",
+      "Azure Reservations",
+      "Azure Advisor"
+    ],
+    "correct": [1],
+    "explanation": "Azure Hybrid Benefit lets you apply existing eligible licenses to lower Azure costs. Spot uses spare capacity, Reservations require term commitments, and Advisor gives recommendations."
+  },
+  {
+    "id": "TM-001",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Azure portal",
+    "difficulty": "easy",
+    "type": "single",
+    "question": "Which tool provides a web-based graphical interface for creating and managing Azure resources with customizable dashboards?",
+    "options": [
+      "Azure CLI",
+      "Azure portal",
+      "Azure PowerShell",
+      "ARM templates"
+    ],
+    "correct": [1],
+    "explanation": "The Azure portal is the web-based GUI for managing Azure resources visually. The CLI and PowerShell are command-line tools, and ARM templates are declarative code files."
+  },
+  {
+    "id": "TM-002",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Cloud Shell",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which Azure feature lets you run Bash or PowerShell commands directly from a browser without installing anything locally?",
+    "options": [
+      "Azure Cloud Shell",
+      "Azure Arc",
+      "Azure Bastion",
+      "Azure Advisor"
+    ],
+    "correct": [0],
+    "explanation": "Azure Cloud Shell is a browser-based shell offering Bash or PowerShell with no local install and automatic authentication. Arc extends management to hybrid resources, and Bastion provides secure VM access."
+  },
+  {
+    "id": "TM-003",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "CLI vs PowerShell",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which two tools are cross-platform command-line options for managing Azure through scripts?",
+    "options": [
+      "Azure CLI and Azure PowerShell",
+      "Azure portal and Azure Monitor",
+      "ARM templates and Bicep only",
+      "Azure Advisor and Service Health"
+    ],
+    "correct": [0],
+    "explanation": "Azure CLI (az commands) and Azure PowerShell (Az module) are both command-line tools for scripting Azure management, and both run in Cloud Shell. The portal is graphical, and the other options are not command-line scripting tools."
+  },
+  {
+    "id": "TM-004",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "ARM templates / IaC",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which approach uses declarative JSON files to deploy Azure resources consistently and repeatedly (Infrastructure as Code)?",
+    "options": [
+      "Clicking through the Azure portal manually each time",
+      "ARM templates",
+      "Sending an email request to Microsoft",
+      "Azure Advisor"
+    ],
+    "correct": [1],
+    "explanation": "ARM templates are declarative JSON files that define resources for repeatable, consistent deployments (Infrastructure as Code). Manual portal clicks are not repeatable code, and Advisor only gives recommendations."
+  },
+  {
+    "id": "TM-005",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Azure Resource Manager",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Every request to create, update, or delete Azure resources, whether from the portal, CLI, or PowerShell, is processed by which underlying layer?",
+    "options": [
+      "Azure Resource Manager (ARM)",
+      "Azure Monitor",
+      "Microsoft Entra ID",
+      "Azure Front Door"
+    ],
+    "correct": [0],
+    "explanation": "Azure Resource Manager is the deployment and management layer that all requests pass through, providing consistency, RBAC, tags, and locks. Monitor is telemetry, Entra ID is identity, and Front Door is networking."
+  },
+  {
+    "id": "TM-006",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Bicep",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which language is a simpler, more readable alternative to ARM JSON templates that compiles down to ARM for deployment?",
+    "options": [
+      "Bicep",
+      "Kusto Query Language (KQL)",
+      "YAML pipelines",
+      "T-SQL"
+    ],
+    "correct": [0],
+    "explanation": "Bicep is a domain-specific language that offers cleaner syntax than ARM JSON and transpiles to ARM templates. KQL queries logs, and the others are unrelated to declarative Azure deployment."
+  },
+  {
+    "id": "TM-007",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Azure Arc",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which service extends Azure management and governance (such as Azure Policy and RBAC) to servers and Kubernetes clusters running on-premises or in other clouds?",
+    "options": [
+      "Azure Arc",
+      "Azure Cloud Shell",
+      "Azure Blueprints",
+      "Azure Bastion"
+    ],
+    "correct": [0],
+    "explanation": "Azure Arc projects non-Azure resources into Azure so you can manage and govern them with Azure tools. Cloud Shell is a browser shell, Blueprints package environments, and Bastion secures VM access."
+  },
+  {
+    "id": "TM-008",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Azure Advisor",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which service analyzes your deployed resources and provides personalized recommendations across cost, security, reliability, operational excellence, and performance?",
+    "options": [
+      "Azure Service Health",
+      "Azure Advisor",
+      "Azure Monitor",
+      "Azure Policy"
+    ],
+    "correct": [1],
+    "explanation": "Azure Advisor gives tailored best-practice recommendations across five categories. Service Health reports Azure platform issues, Monitor collects telemetry, and Policy enforces rules."
+  },
+  {
+    "id": "TM-009",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Azure Service Health",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "You want to know whether an active Azure outage or planned maintenance is affecting the specific services and regions your organization uses. Which service should you check?",
+    "options": [
+      "Azure Advisor",
+      "Azure Service Health",
+      "Azure Cost Management",
+      "Azure Policy"
+    ],
+    "correct": [1],
+    "explanation": "Azure Service Health provides personalized information about Azure service issues, planned maintenance, and health advisories for the services and regions you use. Advisor is for optimization recommendations, not platform status."
+  },
+  {
+    "id": "TM-010",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Azure Monitor",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "Which service is the umbrella platform that collects, analyzes, and acts on metrics and logs from Azure and other environments, and can trigger alerts?",
+    "options": [
+      "Azure Monitor",
+      "Azure Advisor",
+      "Azure Blueprints",
+      "Azure DNS"
+    ],
+    "correct": [0],
+    "explanation": "Azure Monitor is the comprehensive platform for collecting and analyzing telemetry (metrics and logs) and firing alerts. Advisor gives recommendations, Blueprints package environments, and DNS resolves names."
+  },
+  {
+    "id": "TM-011",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Application Insights",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which component of Azure Monitor is specifically used to monitor the availability, performance, and failures of a live web application (application performance monitoring)?",
+    "options": [
+      "Log Analytics",
+      "Application Insights",
+      "Azure Advisor",
+      "Azure Service Health"
+    ],
+    "correct": [1],
+    "explanation": "Application Insights provides application performance monitoring (APM) for live web apps, tracking availability, performance, and failures. Log Analytics is for querying logs, and the others are not APM tools."
+  },
+  {
+    "id": "TM-012",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Log Analytics",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which component of Azure Monitor lets you write and run queries using Kusto Query Language (KQL) against collected log data?",
+    "options": [
+      "Application Insights",
+      "Log Analytics",
+      "Azure Advisor",
+      "Azure Policy"
+    ],
+    "correct": [1],
+    "explanation": "Log Analytics is the tool for querying collected log data with KQL. Application Insights focuses on application performance, and Advisor/Policy serve recommendations and governance."
+  },
+  {
+    "id": "TM-013",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Advisor vs Service Health",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "What is the key difference between Azure Advisor and Azure Service Health?",
+    "options": [
+      "Advisor reports Azure platform outages; Service Health gives optimization tips",
+      "Advisor recommends improvements to your resources; Service Health reports the status of Azure services affecting you",
+      "They are the same service with different names",
+      "Both only manage billing"
+    ],
+    "correct": [1],
+    "explanation": "Azure Advisor recommends best-practice improvements to your resources, while Azure Service Health tells you about Azure platform issues and maintenance that affect you. They serve different purposes."
+  },
+  {
+    "id": "TM-014",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Free services",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "Which of the following Azure services is free to use (you pay only for the resources it acts upon)?",
+    "options": [
+      "Azure ExpressRoute circuits",
+      "Azure Advisor",
+      "Premium managed disks",
+      "Outbound data egress"
+    ],
+    "correct": [1],
+    "explanation": "Azure Advisor is free to use. ExpressRoute, premium disks, and data egress all incur charges. Other free items include Azure Policy, Cost Management, resource groups, and management groups."
+  },
+  {
+    "id": "TM-015",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Choosing a management tool",
+    "difficulty": "hard",
+    "type": "single",
+    "question": "A team wants to automate the repeatable deployment of an identical environment across dev, test, and production. Which approach is most appropriate?",
+    "options": [
+      "Manually recreate resources in the portal for each environment",
+      "Use Infrastructure as Code with ARM templates or Bicep",
+      "Email a checklist to each administrator",
+      "Use Azure Service Health"
+    ],
+    "correct": [1],
+    "explanation": "Infrastructure as Code (ARM templates or Bicep) enables consistent, repeatable, automated deployments across environments. Manual portal steps and checklists are error-prone and not repeatable, and Service Health is unrelated."
+  },
+  {
+    "id": "TM-016",
+    "group": "tools-monitoring",
+    "domain": "Management & Governance",
+    "topic": "Azure Monitor alerts",
+    "difficulty": "medium",
+    "type": "single",
+    "question": "You want to be automatically notified when a virtual machine's CPU usage stays above 90 percent for ten minutes. Which capability should you configure?",
+    "options": [
+      "An Azure Monitor alert",
+      "A resource lock",
+      "A network security group rule",
+      "An availability zone"
+    ],
+    "correct": [0],
+    "explanation": "Azure Monitor alerts notify you or trigger actions when a metric or log condition is met, such as sustained high CPU. Locks protect resources, NSGs filter traffic, and zones provide resiliency."
+  }
+]

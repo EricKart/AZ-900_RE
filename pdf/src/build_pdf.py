@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-generate_pdfs.py  -  build colorful PDF books from the Markdown sources.
+build_pdf.py  -  build colorful PDF books from the Markdown sources.
 
-Outputs to pdfs/:
+Outputs to pdf/:
   * AZ-900-Complete-Study-Guide.pdf   (cover + all modules + diagram appendix)
   * AZ-900-Cheat-Sheets.pdf           (cover + every cheat sheet)
   * AZ-900-Tricks-and-Mnemonics.pdf   (memory hooks)
@@ -21,8 +21,9 @@ from reportlab.lib.utils import ImageReader
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mdpdf import md_to_flowables, make_styles, AZURE, AZURE_D, CYAN, INK
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "pdfs"
+SRC = Path(__file__).resolve().parent
+ROOT = SRC.parent.parent
+OUT = ROOT / "pdf"
 OUT.mkdir(exist_ok=True)
 
 PAGE = letter
@@ -135,7 +136,7 @@ def main():
 
     # 1) Complete study guide book
     story = []
-    sg = ROOT / "study-guide"
+    sg = ROOT / "modules"
     for i, name in enumerate(["00-exam-overview.md", "01-cloud-concepts.md",
                               "02-azure-architecture-services.md", "03-management-governance.md"]):
         story += load(sg / name, styles)
@@ -149,7 +150,7 @@ def main():
 
     # 2) Cheat sheets
     story = []
-    cs = ROOT / "cheat-sheets"
+    cs = SRC / "cheat-sheets"
     for name in ["00-master-cheatsheet.md", "01-cloud-concepts-cheatsheet.md",
                  "02-architecture-services-cheatsheet.md", "03-management-governance-cheatsheet.md"]:
         story += load(cs / name, styles)
@@ -161,7 +162,7 @@ def main():
               story)
 
     # 3) Tricks & mnemonics
-    story = load(ROOT / "tricks-mnemonics" / "README.md", styles)
+    story = load(SRC / "tricks-and-mnemonics.md", styles)
     build_doc(OUT / "AZ-900-Tricks-and-Mnemonics.pdf",
               ["Tricks &", "Mnemonics"],
               "Memory hooks that make the answer obvious",

@@ -1,125 +1,121 @@
-# 🎓 AZ-900: Microsoft Azure Fundamentals — Complete Study Kit
+# AZ-900: Microsoft Azure Fundamentals — Study Kit
 
-> **The only repo you need to pass AZ-900 with confidence.** 📘 Study guide · 🃏 Cheat sheets · 🧠 Tricks & mnemonics · ❓ Quizzes · 📝 Practice exams · 🖥️ Interactive tests · 📊 Diagrams · 📕 PDFs · 📽️ PowerPoints
+A complete, self-contained study and teaching kit for **Exam AZ-900 (Microsoft Azure Fundamentals)**.
+All content in this repository is **original material** authored from publicly available
+[Microsoft Learn documentation](https://learn.microsoft.com/credentials/certifications/azure-fundamentals/).
+It contains **no Microsoft courseware content**, so it can be freely shared with faculty and students.
 
-<p align="center">
-  <img alt="Exam" src="https://img.shields.io/badge/Exam-AZ--900-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white">
-  <img alt="Level" src="https://img.shields.io/badge/Level-Fundamentals-00A4EF?style=for-the-badge">
-  <img alt="Pass Score" src="https://img.shields.io/badge/Pass-700%2F1000-2ECC71?style=for-the-badge">
-  <img alt="Cost" src="https://img.shields.io/badge/Cost-%2499_USD-F39C12?style=for-the-badge">
-</p>
-
----
-
-## 🧭 What is this?
-
-A **complete, exam-focused learning system** for the Microsoft **AZ-900: Azure Fundamentals** certification. Everything is aligned to the **official skills outline** (three domains) and built to make you *understand* concepts — not just memorize them — with memory tricks, realistic practice questions, and beautiful visuals.
-
-**Official exam page:** <https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/>
+> **Exam skill areas** (per the official study guide)
+>
+> | Study area | Weight |
+> |---|---|
+> | Describe cloud concepts | 25–30% |
+> | Describe Azure architecture and services | 35–40% |
+> | Describe Azure management and governance | 30–35% |
 
 ---
 
-## 📂 Repository Map
+## 🚀 Quick start
 
-| Folder | What's inside | Best for |
-|---|---|---|
-| 📘 [`study-guide/`](study-guide/) | Deep, detailed notes on every exam topic — the "book" | Learning from scratch |
-| 🃏 [`cheat-sheets/`](cheat-sheets/) | One-page rapid-reference sheets per domain + master sheet | Last-minute revision |
-| 🧠 [`tricks-mnemonics/`](tricks-mnemonics/) | Memory hooks, acronyms, analogies, "how to remember it" | Beating tricky questions |
-| ❓ [`quizzes/`](quizzes/) | Short topic quizzes with explained answers | After each module |
-| 📝 [`practice-tests/`](practice-tests/) | Full-length, exam-style mock exams (timed) | Exam readiness check |
-| 🖥️ [`interactive/`](interactive/) | Browser-based quiz engine (timer, scoring, randomized) | Realistic test simulation |
-| 📊 [`diagrams/`](diagrams/) | Flowcharts & architecture diagrams (PNG) | Visual learners |
-| 📕 [`pdfs/`](pdfs/) | Print-ready PDF versions of guides & cheat sheets | Offline / printing |
-| 📽️ [`ppts/`](ppts/) | Colorful slide decks per domain | Quick review / teaching |
-| ⚙️ [`scripts/`](scripts/) | Python generators for PDFs, PPTs, diagrams, quizzes | Rebuilding artifacts |
-| 🗃️ [`question-bank/`](question-bank/) | JSON source of truth for **all** questions | Adding/editing questions |
-
----
-
-## 🎯 The Exam at a Glance
-
-| Item | Detail |
+| I want to… | Go to |
 |---|---|
-| **Exam code** | AZ-900 |
-| **Title** | Microsoft Certified: Azure Fundamentals |
-| **Questions** | ~40–60 |
-| **Duration** | 45 minutes (≈65 min total seat time) |
-| **Passing score** | **700 / 1000** (scaled — *not* 70% of questions) |
-| **Cost** | ~$99 USD (varies by region) |
-| **Format** | MCQ, multiple-response, drag-drop, hot-area, yes/no, dropdowns |
-| **Prerequisites** | None |
-| **Validity** | Fundamentals certs **do not expire** |
-| **Languages** | English + many others |
+| Take the interactive quizzes & mock exams | **[index.html](index.html)** (open locally or via GitHub Pages) |
+| Read the study notes | [`modules/`](modules/) — 4 chapters below |
+| Teach with slides | [`pptx/`](pptx/) — 4 ready-to-present PowerPoint decks |
+| Print / distribute the full course | [`pdf/AZ-900-Complete-Study-Guide.pdf`](pdf/AZ-900-Complete-Study-Guide.pdf) |
+| Revise the morning of the exam | [`pdf/AZ-900-Cheat-Sheets.pdf`](pdf/AZ-900-Cheat-Sheets.pdf) |
+| Memorize the tricky bits | [`pdf/AZ-900-Tricks-and-Mnemonics.pdf`](pdf/AZ-900-Tricks-and-Mnemonics.pdf) |
+| Reuse the diagrams | [`diagrams/`](diagrams/) — original PNG diagrams |
 
-### 📊 Skills measured (weighting)
-
-```
-Describe cloud concepts ................ 25–30%   ██████████░░░░░░░░░░░░░░░░░░░░░░░░░░
-Describe Azure architecture & services . 35–40%   ██████████████░░░░░░░░░░░░░░░░░░░░░░
-Describe Azure management & governance . 30–35%   ████████████░░░░░░░░░░░░░░░░░░░░░░░░
-```
-
-> 📌 **Domain 2 (architecture & services) is the largest.** Prioritize it, but don't neglect the other two — the pass line is close.
+### Hosting the quiz portal on GitHub Pages
+1. Push this repository to GitHub.
+2. **Settings → Pages → Source: Deploy from a branch → `main` / root**.
+3. The portal is served at `https://<user>.github.io/<repo>/`.
 
 ---
 
-## 🗓️ Suggested 2-Week Study Plan
+## 📚 Course index
 
-| Day | Focus | Materials |
+| # | Module (study notes) | Slides | Quizzes (timed, 1 min/question) |
+|---|---|---|---|
+| 0 | [Exam overview & strategy](modules/00-exam-overview.md) | [Deck 0](pptx/AZ900-00-Exam-Strategy.pptx) | — |
+| 1 | [Cloud concepts](modules/01-cloud-concepts.md) | [Deck 1](pptx/AZ900-01-Cloud-Concepts.pptx) | Quiz 1 |
+| 2 | [Azure architecture & services](modules/02-azure-architecture-services.md) | [Deck 2](pptx/AZ900-02-Architecture-and-Services.pptx) | Quiz 2 · Quiz 3 · Quiz 4 · Quiz 5 |
+| 3 | [Management & governance](modules/03-management-governance.md) | [Deck 3](pptx/AZ900-03-Management-and-Governance.pptx) | Quiz 6 · Quiz 7 |
+| — | **Final mock exam 1** (45 Q, exam-weighted, timed) | — | via [index.html](index.html) |
+| — | **Final mock exam 2** (45 Q, exam-weighted, timed) | — | via [index.html](index.html) |
+
+All quizzes are launched from **[index.html](index.html)** — light-themed, timed, one correct
+answer per question, with a full **review mode** that explains why each option is right or wrong
+(just like the real exam experience). The two final mock exams share **no questions** with each
+other and mirror the official domain weighting.
+
+**Section quiz map:** Quiz 1 Cloud Concepts · Quiz 2 Azure Architecture Core · Quiz 3 Compute &
+Networking · Quiz 4 Storage · Quiz 5 Identity & Security · Quiz 6 Cost & Governance ·
+Quiz 7 Tools & Monitoring.
+
+---
+
+## 🗂 Repository layout
+
+```
+├── index.html              ← Quiz & mock-exam portal (GitHub Pages entry point)
+├── assets/                 ← Portal CSS + exam engine JS
+├── quizzes/                ← Question banks (7 section quizzes + 2 final exams) + validate.js
+├── modules/                ← Study notes, one markdown chapter per module
+├── diagrams/               ← Original PNG diagrams (+ make_diagrams.py to regenerate)
+├── pptx/                   ← PowerPoint decks (0–3) + build_pptx.py
+├── pdf/                    ← Study guide, cheat sheets & mnemonics PDFs
+│   └── src/                ← Markdown/scripts used to render the PDFs
+├── requirements.txt        ← Python deps for the build scripts
+└── _archive/               ← Earlier drafts (not part of the kit; safe to delete)
+```
+
+---
+
+## 🗓️ Suggested 2-week study plan
+
+| Day | Focus | Material |
 |---|---|---|
-| 1–2 | Cloud concepts | `study-guide/01` → `quiz-01` |
-| 3–5 | Architecture & core services | `study-guide/02` → `quiz-02`, `quiz-03` |
-| 6–8 | Compute, networking, storage, identity | `study-guide/02` → `quiz-04`, `quiz-05` |
-| 9–11 | Management & governance | `study-guide/03` → `quiz-06`, `quiz-07` |
-| 12 | Cheat sheets + tricks/mnemonics | `cheat-sheets/`, `tricks-mnemonics/` |
-| 13 | Practice Test 1 + review wrong answers | `practice-tests/`, `interactive/` |
-| 14 | Practice Test 2 + weak-area revision | `practice-tests/`, `interactive/` |
+| 1–2 | Exam overview + cloud concepts | Deck 0, Module 1 → Quiz 1 |
+| 3–5 | Architecture & core services | Module 2 → Quiz 2, Quiz 3 |
+| 6–8 | Compute, networking, storage, identity | Module 2 → Quiz 4, Quiz 5 |
+| 9–11 | Management & governance | Module 3 → Quiz 6, Quiz 7 |
+| 12 | Cheat sheets + tricks & mnemonics | `pdf/` |
+| 13 | Final mock exam 1 + review wrong answers | Portal |
+| 14 | Final mock exam 2 + weak-area revision | Portal |
 
-✅ **You're ready when** you consistently score **85%+** on the practice tests *and* can explain *why* each wrong option is wrong.
+✅ **You're ready when** you consistently score **85%+** on the mock exams *and* can explain
+*why* each wrong option is wrong. (The real exam pass line is 700/1000 scaled — roughly the
+70% pass mark the portal uses.)
 
 ---
 
-## 🚀 Quick Start
+## 🔧 Rebuilding the artifacts (optional)
 
-### Read the study guide
-Open [`study-guide/00-exam-overview.md`](study-guide/00-exam-overview.md) and work through the numbered files.
+The PDFs, decks, and diagrams are committed, so you only need this to regenerate them:
 
-### Take the interactive test (no install needed)
 ```bash
-# From the repo root, just open the file in your browser:
-#   interactive/index.html
-# Or serve it locally (recommended, avoids file:// quirks):
-python -m http.server 8000
-# then visit  http://localhost:8000/interactive/
-```
-
-### Rebuild the PDFs / PPTs / diagrams (optional)
-```bash
-pip install -r scripts/requirements.txt
-python scripts/generate_diagrams.py
-python scripts/generate_pdfs.py
-python scripts/generate_ppts.py
-python scripts/build_questions.py   # regenerates MD quizzes + interactive data
+pip install -r requirements.txt
+python diagrams/make_diagrams.py    # PNG diagrams
+python pdf/src/build_pdf.py         # PDF books
+python pptx/build_pptx.py           # PowerPoint decks
+node quizzes/validate.js            # sanity-check the question banks
 ```
 
 ---
 
-## 🧪 How the question bank stays honest
+## 🔗 Official references (public Microsoft Learn)
 
-All questions live in [`question-bank/`](question-bank/) as JSON and are compiled by [`scripts/build_questions.py`](scripts/build_questions.py), which **enforces**:
-
-- 🚫 **No duplicate questions** (hash check on question text).
-- 🎲 **Balanced correct-answer positions** — the correct choice is *not* always "C". Positions are shuffled and the distribution is reported.
-- 🧩 **Plausible distractors** — wrong options are realistic, not obvious throwaways.
-- 🔀 **Randomized order** in the interactive engine every attempt, so it feels like the real test.
-
----
-
-## ⚠️ Disclaimer
-
-This is an **independent, unofficial** study resource created for learning. It is **not** affiliated with or endorsed by Microsoft. Always confirm exam details on the [official certification page](https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/), as Microsoft updates exam content periodically.
+- Certification page: <https://learn.microsoft.com/credentials/certifications/azure-fundamentals/>
+- Official study guide: <https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-900>
+- Learning path — Cloud concepts: <https://learn.microsoft.com/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/>
+- Learning path — Architecture & services: <https://learn.microsoft.com/training/paths/azure-fundamentals-describe-azure-architecture-services/>
+- Learning path — Management & governance: <https://learn.microsoft.com/training/paths/describe-azure-management-governance/>
+- Certifications home: <https://learn.microsoft.com/certifications>
 
 ---
 
-<p align="center"><b>Good luck! You've got this. 💪  →  Go pass AZ-900! 🏆</b></p>
+*Independent, original educational content — not affiliated with or endorsed by Microsoft.
+Always confirm exam details on the official certification page, as Microsoft updates exam
+content periodically.*

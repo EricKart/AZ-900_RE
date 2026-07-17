@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-generate_diagrams.py  -  colorful AZ-900 study diagrams (PNG) via matplotlib.
-Outputs to diagrams/.
+make_diagrams.py  -  colorful AZ-900 study diagrams (PNG) via matplotlib.
+Outputs alongside this script in diagrams/.
 """
 import matplotlib
 matplotlib.use("Agg")
@@ -10,7 +10,7 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle, Wedge
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "diagrams"
+OUT = ROOT / "diagrams"  # this script lives inside diagrams/, one level below ROOT
 OUT.mkdir(exist_ok=True)
 
 # Azure palette

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-generate_ppts.py  -  colorful AZ-900 slide decks via python-pptx.
+build_pptx.py  -  colorful AZ-900 slide decks via python-pptx.
 
-Outputs to ppts/:
-  0-Exam-Strategy.pptx, 1-Cloud-Concepts.pptx,
-  2-Architecture-and-Services.pptx, 3-Management-and-Governance.pptx
+Outputs alongside this script in pptx/:
+  AZ900-00-Exam-Strategy.pptx, AZ900-01-Cloud-Concepts.pptx,
+  AZ900-02-Architecture-and-Services.pptx, AZ900-03-Management-and-Governance.pptx
 """
 from pathlib import Path
 from pptx import Presentation
@@ -14,7 +14,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "ppts"
+OUT = ROOT / "pptx"
 OUT.mkdir(exist_ok=True)
 DIAG = ROOT / "diagrams"
 
@@ -251,7 +251,7 @@ def deck_strategy():
         "'Microsoft-managed' points to PaaS/SaaS; 'you patch/configure' points to IaaS.",
         "Flag and move on if stuck - manage your 45 minutes.",
     ])
-    d.save("0-Exam-Strategy.pptx")
+    d.save("AZ900-00-Exam-Strategy.pptx")
 
 
 def deck_cloud():
@@ -298,7 +298,7 @@ def deck_cloud():
         "Scalability = capability; Elasticity = automatic.",
         "Scale UP = bigger machine (vertical); scale OUT = more machines (horizontal).",
     ])
-    d.save("1-Cloud-Concepts.pptx")
+    d.save("AZ900-01-Cloud-Concepts.pptx")
 
 
 def deck_arch():
@@ -349,7 +349,7 @@ def deck_arch():
         "Petabytes offline -> Azure Data Box; migrate servers -> Azure Migrate.",
         "'Who?' Authentication; 'What can they do?' Authorization; least privilege -> RBAC.",
     ])
-    d.save("2-Architecture-and-Services.pptx")
+    d.save("AZ900-02-Architecture-and-Services.pptx")
 
 
 def deck_mgmt():
@@ -396,7 +396,7 @@ def deck_mgmt():
         "Enforce config rules -> Azure Policy; stop deletion -> Resource lock.",
         "Recommendations -> Advisor; outage/maintenance -> Service Health; metrics/logs -> Monitor.",
     ])
-    d.save("3-Management-and-Governance.pptx")
+    d.save("AZ900-03-Management-and-Governance.pptx")
 
 
 def main():

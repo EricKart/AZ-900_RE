@@ -11,7 +11,11 @@ Thumbs.db
 *.swp
 .idea/
 
-# Keep generated artifacts (pdfs/, ppts/, diagrams/) committed on purpose.
+# Keep generated artifacts (pdf/, pptx/, diagrams/) committed on purpose.
 # Temp only:
 *.tmp
 ~$*
+
+# Earlier drafts / superseded material (not part of the kit)
+_archive/
+.claude/

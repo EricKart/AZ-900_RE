@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZ-900 Practice Portal — Quizzes & Mock Exams</title>
+<link rel="stylesheet" href="assets/exam.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+<body>
+<div class="wrap">
+
+  <div id="homeView">
+    <div class="hero">
+      <h1>AZ-900 Practice Portal</h1>
+      <p>Microsoft Azure Fundamentals — section quizzes and full mock exams with timed, exam-style
+         questions and detailed explanations. Original content built from public Microsoft Learn
+         documentation.</p>
+      <div class="pills">
+        <span class="pill">⏱ Timed, auto-submit</span>
+        <span class="pill">✅ One correct answer per question</span>
+        <span class="pill">📖 Full explanations in review mode</span>
+        <span class="pill">🎯 Pass mark 70%</span>
+      </div>
+    </div>
+
+    <h2 class="sec">📗 Study material <small>read before you test yourself</small></h2>
+    <div class="grid links">
+      <div class="card"><h3>Study notes (4 modules)</h3>
+        <div class="meta">Markdown chapters covering all three exam domains</div>
+        <a class="btn" href="modules/00-exam-overview.md">Open module 0 →</a></div>
+      <div class="card"><h3>Complete study guide PDF</h3>
+        <div class="meta">All modules + diagram appendix, print-ready</div>
+        <a class="btn" href="pdf/AZ-900-Complete-Study-Guide.pdf">Download PDF →</a></div>
+      <div class="card"><h3>Cheat sheets PDF</h3>
+        <div class="meta">Rapid-reference sheets per domain — read the morning of the exam</div>
+        <a class="btn" href="pdf/AZ-900-Cheat-Sheets.pdf">Download PDF →</a></div>
+      <div class="card"><h3>Tricks &amp; mnemonics PDF</h3>
+        <div class="meta">Memory hooks that make the answer obvious</div>
+        <a class="btn" href="pdf/AZ-900-Tricks-and-Mnemonics.pdf">Download PDF →</a></div>
+      <div class="card"><h3>PowerPoint decks</h3>
+        <div class="meta">4 presenter-ready decks (exam strategy + 3 domains)</div>
+        <a class="btn" href="pptx/">Browse decks →</a></div>
+    </div>
+
+    <h2 class="sec">📝 Section quizzes <small>one per topic · 1 minute per question · take after the matching module</small></h2>
+    <div class="grid">
+      <div class="card" data-bank="q1"><h3>Quiz 1 — Cloud Concepts</h3><div class="meta"></div><div class="best"></div><button>Start quiz</button></div>
+      <div class="card" data-bank="q2"><h3>Quiz 2 — Azure Architecture Core</h3><div class="meta"></div><div class="best"></div><button>Start quiz</button></div>
+      <div class="card" data-bank="q3"><h3>Quiz 3 — Compute &amp; Networking</h3><div class="meta"></div><div class="best"></div><button>Start quiz</button></div>
+      <div class="card" data-bank="q4"><h3>Quiz 4 — Storage</h3><div class="meta"></div><div class="best"></div><button>Start quiz</button></div>
+      <div class="card" data-bank="q5"><h3>Quiz 5 — Identity &amp; Security</h3><div class="meta"></div><div class="best"></div><button>Start quiz</button></div>
+      <div class="card" data-bank="q6"><h3>Quiz 6 — Cost &amp; Governance</h3><div class="meta"></div><div class="best"></div><button>Start quiz</button></div>
+      <div class="card" data-bank="q7"><h3>Quiz 7 — Tools &amp; Monitoring</h3><div class="meta"></div><div class="best"></div><button>Start quiz</button></div>
+    </div>
+
+    <h2 class="sec">🏁 Final mock exams <small>45 mixed questions · 45 minutes · full syllabus, exam-weighted · no shared questions</small></h2>
+    <div class="grid">
+      <div class="card final" data-bank="final1"><h3>Final Mock Exam 1</h3><div class="meta"></div><div class="best"></div><button>Start exam</button></div>
+      <div class="card final" data-bank="final2"><h3>Final Mock Exam 2</h3><div class="meta"></div><div class="best"></div><button>Start exam</button></div>
+    </div>
+
+    <footer>
+      AZ-900 Study Kit · original practice content — not official Microsoft exam questions ·
+      official page: <a href="https://learn.microsoft.com/credentials/certifications/azure-fundamentals/">learn.microsoft.com — Azure Fundamentals</a>
+    </footer>
+  </div>
+
+  <div id="examView"></div>
+</div>
+
+<script src="quizzes/q1.js"></script>
+<script src="quizzes/q2.js"></script>
+<script src="quizzes/q3.js"></script>
+<script src="quizzes/q4.js"></script>
+<script src="quizzes/q5.js"></script>
+<script src="quizzes/q6.js"></script>
+<script src="quizzes/q7.js"></script>
+<script src="quizzes/final1.js"></script>
+<script src="quizzes/final2.js"></script>
+<script src="assets/exam.js"></script>
+</body>
+</html>

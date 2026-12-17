@@ -122,6 +122,6 @@ Classify fast:
 5. **"Free"** questions → recall the free list (Advisor, Policy, Cost Management, calculators, RGs, MGs, VNets, Service Health).
 6. **Two options are near-identical?** The subtle-difference one is often the answer — read carefully.
 7. **No penalty for guessing** — never leave blanks; eliminate 2, then pick.
-8. **Match the keyword** in the question to the service's *one-word job* from the [cheat sheets](../cheat-sheets/).
+8. **Match the keyword** in the question to the service's *one-word job* from the [cheat sheets](cheat-sheets/).
 
 > 🏆 If you can recite the pizza ladder, the geography ladder, the hierarchy, the redundancy L-Z-G-GZ, and the 3 A/S/M monitoring split — you're already most of the way to a pass.

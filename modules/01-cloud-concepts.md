@@ -182,4 +182,4 @@ Two flavors, both easier in the cloud:
 
 ➡️ **Next:** [Module 2 — Azure Architecture & Services](02-azure-architecture-services.md)
 
-📝 **Practice:** [Quiz 1 — Cloud Concepts](../quizzes/quiz-01-cloud-concepts.md)
+📝 **Practice:** [Quiz 1 — Cloud Concepts](../index.html)

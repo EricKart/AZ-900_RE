@@ -344,4 +344,4 @@ Layered security so if one layer fails, the next still protects you ("castle wit
 
 ➡️ **Next:** [Module 3 — Management & Governance](03-management-governance.md)
 
-📝 **Practice:** [Quiz 2 — Architecture](../quizzes/quiz-02-architecture-core.md) · [Quiz 3 — Compute & Networking](../quizzes/quiz-03-compute-networking.md) · [Quiz 4 — Storage](../quizzes/quiz-04-storage.md) · [Quiz 5 — Identity & Security](../quizzes/quiz-05-identity-security.md)
+📝 **Practice:** [Quiz 2 — Architecture](../index.html) · [Quiz 3 — Compute & Networking](../index.html) · [Quiz 4 — Storage](../index.html) · [Quiz 5 — Identity & Security](../index.html)

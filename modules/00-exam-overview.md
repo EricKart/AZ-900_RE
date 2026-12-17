@@ -61,8 +61,8 @@ It is a **fundamentals** exam — it tests *understanding and awareness*, not ha
 ## 🧠 5. How to actually pass (study strategy)
 
 1. **Learn concepts first, memorize lists second.** If you understand *why* availability zones exist, you won't confuse them with regions.
-2. **Master the "which service?" mapping.** ~40% of the exam is really *"pick the right service for this scenario."* The [cheat-sheets](../cheat-sheets/) and [tricks](../tricks-mnemonics/) folders are built for exactly this.
-3. **Do questions actively.** Passive reading ≠ passing. Use [`quizzes/`](../quizzes/) after each module and [`practice-tests/`](../practice-tests/) / [`interactive/`](../interactive/) near the end.
+2. **Master the "which service?" mapping.** ~40% of the exam is really *"pick the right service for this scenario."* The [cheat-sheets](../pdf/AZ-900-Cheat-Sheets.pdf) and [tricks](../pdf/AZ-900-Tricks-and-Mnemonics.pdf) PDFs are built for exactly this.
+3. **Do questions actively.** Passive reading ≠ passing. Use the section quizzes in the [quiz portal](../index.html) after each module and its two mock exams near the end. Download the repo and open `index.html` in a browser.
 4. **Review every wrong answer** and read *why the other options are wrong*. That's where the real learning is.
 5. **Time-box practice tests** to 45 minutes to build exam stamina.
 

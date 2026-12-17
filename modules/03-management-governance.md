@@ -176,8 +176,8 @@
 5. **Monitoring:** **Advisor** (recommendations) · **Service Health** (Azure status) · **Monitor** (metrics/logs/alerts) → **Log Analytics** (KQL) + **Application Insights** (APM).
 
 ➡️ **You've covered all three domains!** Now consolidate with:
-- 🃏 [Cheat sheets](../cheat-sheets/)
-- 🧠 [Tricks & mnemonics](../tricks-mnemonics/)
-- 📝 [Practice tests](../practice-tests/) & 🖥️ [interactive tests](../interactive/)
+- 🃏 [Cheat sheets](../pdf/AZ-900-Cheat-Sheets.pdf)
+- 🧠 [Tricks & mnemonics](../pdf/AZ-900-Tricks-and-Mnemonics.pdf)
+- 📝 [Mock exams in the quiz portal](../index.html)
 
-📝 **Practice:** [Quiz 6 — Cost & Governance](../quizzes/quiz-06-cost-governance.md) · [Quiz 7 — Tools & Monitoring](../quizzes/quiz-07-tools-monitoring.md)
+📝 **Practice:** [Quiz 6 — Cost & Governance](../index.html) · [Quiz 7 — Tools & Monitoring](../index.html)
